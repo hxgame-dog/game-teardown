@@ -1,0 +1,6 @@
+interface:
+  display_name: "游戏拆解与系统研究"
+  short_description: "从游戏链接分析安装包、玩法与数值，生成离线网页和可追溯的 4K 系统研究图"
+  default_prompt: "使用 $game-teardown 拆解这个游戏链接，核验样本、整理关卡和系统配置，交付中文离线报告与 4K 系统研究图。"
+policy:
+  allow_implicit_invocation: true

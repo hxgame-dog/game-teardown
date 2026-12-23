@@ -1,0 +1,12 @@
+.DS_Store
+__pycache__/
+*.pyc
+*.apk
+*.apks
+*.xapk
+*.obb
+*.zip
+node_modules/
+build/
+.env
+.env.*

@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>游戏设计研究</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#222e2a;--muted:#576762;--accent:#126452;--line:#d8ded6;--paper:#faf9f5}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.82 "PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1120px,94vw);margin:auto;padding:32px 0 88px}
+header{background:#173e37;color:#fff;border-radius:18px;padding:clamp(24px,5vw,62px)}
+header small{color:#f7d082}header p{max-width:47em;margin:12px 0}
+h1,h2,h3{line-height:1.32;letter-spacing:-.025em;text-wrap:balance}
+h1{margin:12px 0;font-size:clamp(36px,6vw,68px)}h2{font-size:clamp(25px,4vw,36px);margin:0 0 18px}h3{font-size:22px}
+nav,.tools,.links{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
+nav{margin:19px 0 0}a{color:var(--accent);text-underline-offset:4px}
+section{padding-top:36px;margin-top:25px;border-top:1px solid var(--line);scroll-margin:12px}
+.finding{margin:12px 0;max-width:60em}.finding b{color:var(--accent);font-size:14px;margin-right:12px}
+.refs{margin-left:9px;font-size:.82em}.refs a{margin-right:6px}
+figure{margin:26px 0 22px;scroll-margin:20px}figure img{display:block;width:100%}
+figure button{display:block;border-radius:12px;overflow:hidden;padding:0;width:100%;cursor:zoom-in}
+figcaption,small,.note{font-size:14px;color:var(--muted)}figcaption{margin:8px 0}figcaption strong{color:var(--ink)}
+button,select,input,.save{max-width:100%;background:white;color:var(--accent);border:1px solid #b6c8c2;border-radius:7px;font:inherit;font-size:15px;padding:7px 12px}
+button,.save{cursor:pointer}button:hover,.save:hover{background:#eaf3ec}button:disabled{opacity:.46}
+.save{text-decoration:none}select,input{min-width:0}input{color:var(--ink)}
+.scroll{overflow:auto;max-height:610px;margin:12px 0}table{border-collapse:collapse;width:100%;font-size:14px;background:white}
+th,td{text-align:left;white-space:nowrap;border-bottom:1px solid var(--line);padding:8px 13px;max-width:320px;text-overflow:ellipsis;overflow:hidden}
+th{position:sticky;top:0;background:#e8efe9}td button{padding:2px 8px}
+pre{white-space:pre-wrap;background:#edf1ea;padding:16px;font-size:14px;max-height:390px;overflow:auto;word-break:break-word}
+#compare{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr))}
+.card{border:1px solid var(--line);border-radius:12px;padding:15px;background:white;min-width:0}
+.grid{display:grid;gap:2px;margin-top:12px;overflow:auto;max-height:530px}.grid button{font-size:12px;color:#22342e;padding:2px;min-height:26px;border:0;border-radius:3px}
+dialog{width:96vw;max-width:none;border:0;padding:12px;border-radius:12px;color:var(--ink)}
+dialog::backdrop{background:#102620dc}dialog .tools{justify-content:flex-end;margin-bottom:8px}
+#viewer{max-height:78dvh;overflow:auto}#viewer img{display:block;margin:auto;max-height:76dvh;max-width:100%}
+#viewer.full img{max-width:none;max-height:none}#position{margin-right:auto}
+dt{font-weight:700;margin-top:12px}dd{margin:0;color:var(--muted)}
+@media(max-width:600px){body{font-size:16px}main{padding-top:12px}button,select,input,.save{font-size:14px;padding:6px 9px}.tools{gap:6px}section{padding-top:24px}#position{width:100%}}
+</style>
+</head>
+<body>
+<main>
+<header><small id="version"></small><h1 id="game"></h1><p id="summary"></p><p id="scope"></p></header>
+<nav aria-label="报告目录" id="toc"></nav>
+<div id="chapters"></div>
+<section id="library">
+<h2>数据查阅</h2>
+<div class="tools">
+<select id="table" aria-label="选择数据表"></select>
+<input id="filter" type="search" placeholder="搜索关号、商品、奖励…" aria-label="搜索表内数据">
+<button id="csv">导出 CSV</button><button id="json">导出 JSON</button>
+</div>
+<p id="source" class="note"></p>
+<div class="scroll"><table><thead></thead><tbody></tbody></table></div>
+<div class="tools"><button id="prev">上一页</button><span id="pages"></span><button id="next">下一页</button>
+<label>跳转至 <input type="number" id="goto" min="1" style="width:90px"> 页</label></div>
+<div id="compare"></div><pre id="detail" hidden></pre>
+</section>
+<section id="evidence"><h2>样本与证据</h2><dl id="refs"></dl><details id="file" hidden><summary>查看分包与签名记录</summary><pre></pre></details></section>
+</main>
+<dialog aria-label="系统图大图"><div class="tools"><span id="position"></span><button id="left">上一张</button><button id="right">下一张</button><button id="zoom">原尺寸</button><a class="save" id="save">下载 PNG</a><button id="close">关闭</button></div><div id="viewer"><img alt=""></div></dialog>
+<script id="payload" type="application/json">__PAYLOAD__</script>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const study=JSON.parse(byId('payload').textContent);
+function el(parent,tag,text,cls){
+  const obj=document.createElement(tag);
+  if(text!=null)obj.textContent=text;
+  if(cls)obj.className=cls;
+  parent.append(obj);
+  return obj;
+}
+function link(parent,title,id){
+  const a=el(parent,'a',title);
+  a.href='#'+id;
+  return a;
+}
+function cites(parent,ids){
+  const group=el(parent,'span',null,'refs');
+  for(const id of ids)link(group,id,'ref-'+id);
+}
+function option(select,value,label){el(select,'option',label).value=value}
+const dialog=document.querySelector('dialog'), viewer=byId('viewer'), plates=[];
+let active=0;
+function openImage(index){
+  active=(index+plates.length)%plates.length;
+  const {img,fig}=plates[active];
+  const photo=viewer.querySelector('img');
+  photo.src=img.src;
+  photo.alt=img.alt;
+  byId('position').textContent=fig.id+' · '+fig.title;
+  byId('save').href=img.src;
+  byId('save').download=fig.id+'-'+fig.title+'.png';
+  viewer.classList.remove('full');
+  byId('zoom').textContent='原尺寸';
+  if(!dialog.open)dialog.showModal();
+  viewer.scrollTo(0,0);
+}
+byId('zoom').onclick=()=>byId('zoom').textContent=viewer.classList.toggle('full')?'适应窗口':'原尺寸';
+byId('close').onclick=()=>dialog.close();
+byId('left').onclick=()=>openImage(active-1);
+byId('right').onclick=()=>openImage(active+1);
+dialog.onkeydown=e=>{
+  if(viewer.classList.contains('full'))return;
+  if(e.key==='ArrowLeft')openImage(active-1);
+  if(e.key==='ArrowRight')openImage(active+1);
+};
+document.title=study.game+' · 游戏设计研究';
+for(const id of ['game','summary','scope'])byId(id).textContent=study[id];
+byId('version').textContent='游戏设计研究　/　'+study.version+'　·　'+Object.keys(study.images).length+' 张系统图';
+const toc=byId('toc'), table=byId('table'), filter=byId('filter');
+const picker=document.createElement('select');
+picker.setAttribute('aria-label','按图号查看');
+option(picker,'','按图号查看');
+study.chapters.forEach((chapter,index)=>{
+  const section=el(byId('chapters'),'section');
+  section.id='chapter-'+index;
+  link(toc,chapter.title,section.id);
+  el(section,'h2',chapter.title);
+  for(const entry of chapter.findings){
+    const p=el(section,'p',null,'finding');
+    el(p,'b',entry.kind);
+    p.append(entry.text);
+    cites(p,entry.refs);
+  }
+  for(const fig of chapter.figures||[]){
+    const figure=el(section,'figure');
+    figure.id='fig-'+fig.id;
+    const button=el(figure,'button');
+    const img=el(button,'img');
+    img.alt=fig.title;
+    img.width=3840;img.height=2160;img.style.height='auto';
+    img.loading='lazy';
+    img.src='data:image/png;base64,'+study.images[fig.id];
+    const n=plates.push({img,fig})-1;
+    button.onclick=()=>openImage(n);
+    const caption=el(figure,'figcaption');
+    el(caption,'strong',fig.id+'｜'+fig.title+'　');
+    caption.append(fig.note+'　'+fig.scope);
+    cites(caption,fig.refs);
+  }
+  const links=el(section,'div',null,'links');
+  for(const key of chapter.tables||[]){
+    link(links,study.tables[key].name,'library').onclick=()=>{table.value=key;reset()};
+  }
+});
+for(const {fig} of [...plates].sort((a,b)=>a.fig.id.localeCompare(b.fig.id)))option(picker,fig.id,fig.id+' · '+fig.title);
+picker.onchange=()=>{if(picker.value)location.hash='fig-'+picker.value;picker.selectedIndex=0};
+link(toc,'数据查阅','library');link(toc,'样本与证据','evidence');toc.append(picker);
+for(const [id,source] of Object.entries(study.evidence)){
+  el(byId('refs'),'dt',id).id='ref-'+id;
+  el(byId('refs'),'dd',source);
+}
+if(study.identity){
+  byId('file').hidden=false;
+  byId('file').querySelector('pre').textContent=JSON.stringify(study.identity,null,2);
+}
+const format=v=>v==null?'':typeof v==='object'?JSON.stringify(v):String(v);
+const pageSize=30;
+let page=0, rows=[], meta;
+for(const [key,t] of Object.entries(study.tables))option(table,key,t.name+' · '+t.rows.length);
+function showRecord(row){
+  const detail=byId('detail'), area=byId('compare');
+  detail.hidden=false;
+  detail.textContent=JSON.stringify(row,null,2);
+  area.replaceChildren();
+  if(meta.grid){
+    const field=meta.key.at(-1);
+    const peers=meta.rows.filter(r=>r[field]===row[field]&&r!==row);
+    const matches=[row,...peers];
+    const card=el(area,'div',null,'card');
+    const choose=el(card,'select');
+    choose.setAttribute('aria-label','同号对照');
+    for(const [i,r] of matches.entries())option(choose,i,meta.key.map(k=>r[k]).join(' / '));
+    const boards=el(card,'div');
+    function paint(parent,r){
+      parent.replaceChildren();
+      const layers=r[meta.grid]||[];
+      el(parent,'p',meta.columns.map(k=>k+' '+format(r[k])).join(' · '),'note');
+      if(!layers.length)return;
+      const sel=el(parent,'select');
+      sel.setAttribute('aria-label','图层');
+      layers.forEach((l,i)=>option(sel,i,l.name||'第 '+(i+1)+' 层'));
+      const g=el(parent,'div',null,'grid'), note=el(parent,'small','点选格子查看坐标和原值');
+      function draw(){
+        const l=layers[Number(sel.value)];
+        g.replaceChildren();
+        g.style.gridTemplateColumns='repeat('+l.width+',minmax(28px,1fr))';
+        l.data.forEach((v,i)=>{
+          const b=el(g,'button',format(v)||'·');
+          b.style.background=v?'hsl('+((Number(v)||0)*61%360)+' 48% 85%)':'#e9eeea';
+          b.onclick=()=>note.textContent='('+i%l.width+', '+Math.floor(i/l.width)+')　'+format(v);
+        });
+      }
+      sel.onchange=draw;
+      draw();
+    }
+    choose.onchange=()=>paint(boards,matches[Number(choose.value)]);
+    if(peers.length){
+      choose.value='1';
+      const first=el(area,'div',null,'card');
+      area.prepend(first);
+      el(first,'b',meta.key.map(k=>row[k]).join(' / '));
+      paint(el(first,'div'),row);
+    }
+    choose.onchange();
+  }
+  area.scrollIntoView({block:'nearest'});
+}
+function render(){
+  const head=document.querySelector('thead'),body=document.querySelector('tbody');
+  head.replaceChildren();body.replaceChildren();
+  const tr=el(head,'tr');
+  for(const key of ['详情',...meta.columns])el(tr,'th',key);
+  for(const row of rows.slice(page*pageSize,(page+1)*pageSize)){
+    const r=el(body,'tr');
+    el(el(r,'td'),'button','查看').onclick=()=>showRecord(row);
+    for(const key of meta.columns)el(r,'td',format(row[key]));
+  }
+  const pages=Math.max(1,Math.ceil(rows.length/pageSize));
+  byId('pages').textContent=rows.length+' 条 · '+(page+1)+' / '+pages;
+  byId('goto').max=pages;byId('goto').value=page+1;
+  byId('prev').disabled=page===0;byId('next').disabled=page+1>=pages;
+}
+function search(){
+  const term=filter.value.trim().toLowerCase();
+  rows=meta.rows;
+  if(term){
+    const key=meta.key?.at(-1);
+    rows=rows.filter(r=>key&&/^\d+$/.test(term)?format(r[key])===term:meta.fields.some(k=>k!==meta.grid&&format(r[k]).toLowerCase().includes(term)));
+  }
+  page=0;
+  byId('detail').hidden=true;
+  byId('compare').replaceChildren();
+  render();
+}
+function reset(){
+  meta=study.tables[table.value];
+  byId('source').textContent=meta.source;
+  filter.value='';
+  search();
+}
+table.onchange=reset;filter.oninput=search;
+byId('prev').onclick=()=>{page--;render()};
+byId('next').onclick=()=>{page++;render()};
+byId('goto').onchange=e=>{page=Math.max(0,Math.min(Number(e.target.max)-1,Math.floor(+e.target.value)-1));render()};
+function csvCell(v){
+  let s=format(v);
+  if(typeof v==='string'&&/^\s*[=+@-]/.test(s))s="'"+s;
+  return '"'+s.replaceAll('"','""')+'"';
+}
+function download(type){
+  const data=type==='json'?JSON.stringify(rows,null,2):'\ufeff'+[meta.fields,...rows.map(r=>meta.fields.map(k=>r[k]))].map(row=>row.map(csvCell).join(',')).join('\r\n');
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([data],{type:type==='json'?'application/json':'text/csv;charset=utf-8'}));
+  link.download=table.value+'.'+type;
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),1500);
+}
+byId('csv').onclick=()=>download('csv');byId('json').onclick=()=>download('json');
+reset();
+</script>
+</body>
+</html>

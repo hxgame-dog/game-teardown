@@ -2,9 +2,17 @@
 
 给 Codex 一个游戏链接或你有权分析的本地样本，让它核对版本、整理可读数据、写分析脚本，把设计问题做成可查表、可离线看的中文报告。
 
-**[下载 Skill](https://github.com/hxgame-dog/game-teardown/releases/download/v1.0.0/game-teardown.zip)**　·　[看《Tidy Room!》案例](examples/tidy-room/)　·　[下载单文件报告](https://github.com/hxgame-dog/game-teardown/releases/download/v1.0.0/tidy-room-report.html)　·　[下载完整研究资料](https://github.com/hxgame-dog/game-teardown/releases/download/v1.0.0/tidy-room-study.zip)
+**[下载 Skill](https://github.com/hxgame-dog/game-teardown/releases/latest/download/game-teardown.zip)**　·　[看《Tidy Room!》案例](examples/tidy-room/)　·　[下载单文件报告](https://github.com/hxgame-dog/game-teardown/releases/download/v1.0.0/tidy-room-report.html)　·　[下载完整研究资料](https://github.com/hxgame-dog/game-teardown/releases/download/v1.0.0/tidy-room-study.zip)
 
 [![《Tidy Room!》离线研究手册首页](media/report.png)](examples/tidy-room/)
+
+## v1.1 的报告交互
+
+[下载新版离线示例](https://github.com/hxgame-dog/game-teardown/releases/download/v1.1.0/interactive-demo.html)　·　[查看字段说明](skills/game-teardown/references/field-guide.md)
+
+- 在回放截图里点选订单与托盘，拖动第 82 步到第 83 步，再跳回同一行数据。
+- 从 4 × 3 影响矩阵查证据，比较 899 与 900 币，切换同局续关次数，查看 48 组本地参数的计算结果。
+- 新的报告封面、图文导读与 4K 图使用统一配色。新版输入可按证据选择交互，旧版定义仍能构建。另提供 [音效分析与打包方法](skills/game-teardown/references/audio.md)，仓库及发行附件不包含游戏音频。
 
 ## 第一次使用
 
@@ -16,7 +24,7 @@
 
 ```sh
 mkdir -p .agents/skills
-curl -fL https://github.com/hxgame-dog/game-teardown/releases/download/v1.0.0/game-teardown.zip -o game-teardown.zip
+curl -fL https://github.com/hxgame-dog/game-teardown/releases/latest/download/game-teardown.zip -o game-teardown.zip
 unzip -n game-teardown.zip -d .agents/skills
 ```
 
@@ -55,8 +63,8 @@ python3 -B examples/tidy-room/replay.py
 | 分析玩法、数值与系统 | [研究问题](skills/game-teardown/references/research.md)。根据资源格式选用 Python、UnityPy 或其他读取工具。Codex 需要为各游戏编写适配逻辑 |
 | 离线报告与 4K 图 | [数据格式](skills/game-teardown/references/delivery.md)、[网页模板](skills/game-teardown/assets/report.html)。需要 Python、Node.js、Playwright、Chrome 或 Chromium、中文字体 |
 
-通用模板提供图表、明细检索、离线网页和资料打包。案例里的逐步回放、截图标注与规则试算是针对这款游戏增加的交互，示例只重建其中一张图和两张表。
+通用模板提供图表、明细检索、截图标注、逐步回放、矩阵、对照和查表试算。示例重建一张图和四张表。完整 17 章报告仍保留在 v1.0.0。专属玩法规则、坐标推算与数据适配要按新样本编写。
 
 只使用获授权的样本和公开资料。遇到无法核实的内容，保留缺口。请尊重游戏、图像和原始资料权利人的权利。仓库与附件均不提供安装包、完整游戏资源或账号数据。
 
-[所有发行文件与校验值](https://github.com/hxgame-dog/game-teardown/releases/tag/v1.0.0)
+[所有发行版本与校验值](https://github.com/hxgame-dog/game-teardown/releases)

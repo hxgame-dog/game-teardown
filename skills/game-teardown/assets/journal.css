@@ -1,0 +1,52 @@
+/* Reading view. The figures, data and evidence remain available in the normal page. */
+:root{--paper:#f8f7f3;--ink:#142847;--muted:#48617e;--line:#d5dfed;--accent:#2449b9;--navy:#162b4b;--gold:#ffd47b;--mint:#8be5d4}
+main{width:min(1190px,93vw);padding:0 0 80px}
+.top,.cta,.factline,.rail,.bracket{display:flex;align-items:center;gap:13px;flex-wrap:wrap}
+.top{justify-content:space-between;padding:17px 0}.top b{display:flex;gap:12px;align-items:center}
+.top b:before{content:'';width:23px;height:23px;border-radius:6px;background:conic-gradient(var(--accent) 0 25%,#3d70dc 0 50%,var(--accent) 0 75%,#3d70dc 0) 0 0/100% 100%;transform:rotate(-12deg)}
+.top a,.cta a,nav a,.links a{text-decoration:none;font-size:15px;font-weight:650;color:var(--ink)}
+header{border-radius:25px;padding:0;display:grid;grid-template-columns:57% 43%;overflow:hidden;background:var(--navy);align-items:center}
+.lead{padding:clamp(24px,4vw,49px) 0 clamp(24px,4vw,49px) clamp(24px,4vw,49px)}
+.hero{display:block;width:100%;max-height:465px}.lead small,.kicker{letter-spacing:.1em;font-size:13px;font-weight:700;color:var(--mint)}
+h1{font-size:clamp(29px,4.2vw,52px);line-height:1.2;letter-spacing:-.035em;margin:15px 0 20px}#summary{font-size:20px;line-height:1.65;font-weight:600}#scope{font-size:14px;color:#c7d6e7}
+.cta{margin-top:22px;gap:24px}.cta a{color:white}.cta a:first-child{color:var(--ink);background:var(--gold);padding:10px 18px;border-radius:13px}
+.factline{margin:22px 0;align-items:stretch}.factline:empty{display:none}
+.factline>div{flex:1 1 160px;border-left:1px solid var(--line);padding:0 10px 0 18px}
+.factline strong{display:block;font-size:19px;line-height:1.4}.factline .refs{font-size:12px}
+nav{padding:12px 0;border-block:1px solid var(--line);scroll-margin-top:14px;gap:8px}
+nav a,.links a{display:flex;align-items:center;border-radius:12px;min-height:48px;background:#e4ecfb;padding:9px 14px}
+nav a:nth-child(4n){background:#fff0d6}nav a:nth-child(5n){background:#dbf3eb}
+nav a:hover,.links a:hover,.rail button[aria-pressed=true],.matrix button[aria-pressed=true]{background:var(--accent);color:white}
+nav select{margin-left:auto;max-width:min(295px,100%);font-size:14px}
+section{border:0;margin-top:34px;padding-top:8px}.kicker{color:var(--accent);margin-bottom:8px}
+.finding b{background:#e1f2ec;color:#0e695a;padding:5px 9px;border-radius:7px}.finding[data-kind="设计推断"] b,.finding[data-kind="待验证"] b{background:#fff0d6;color:#945419}
+.refs a{font-weight:650}figure{border-radius:18px;border:1px solid var(--line);padding:10px;background:white}figcaption{padding:5px 12px}
+.panel{border:1px solid var(--line);background:white;border-radius:21px;padding:clamp(16px,2.6vw,33px);margin:24px 0}
+.panel h3{font-size:clamp(21px,2.5vw,28px);margin:0 0 8px}.panel>p{margin:4px 0 16px;color:var(--muted);font-size:16px}
+.bracket{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:start}
+.bracket>*{min-width:0}.poster{position:relative;min-width:0;max-width:100%;width:fit-content;margin:auto}
+.poster img{max-height:600px;display:block;max-width:100%;border-radius:12px;cursor:zoom-in}
+.pin{position:absolute;transform:translate(-50%,-50%);border:2px solid white;background:var(--accent);color:white;border-radius:100%;width:32px;height:32px;padding:0;box-shadow:0 2px 10px #1324414f;font-size:14px;font-weight:bold}
+.pin[aria-pressed=true]{background:var(--gold);color:var(--ink)}
+.rail{gap:8px;margin:13px 0}.rail label{min-width:0;flex:1}.rail select{display:block;width:100%;margin-top:5px}
+.rail input[type=range]{flex:1;accent-color:var(--accent);cursor:pointer;min-width:60px}
+.rail button,.panel select,.panel button{font-size:15px}.rail button,.matrix button{min-height:42px}
+.focus{padding:18px 20px;background:var(--navy);color:white;border-radius:15px}
+.focus h4,.card h4{font-size:18px;line-height:1.5;margin:0 0 10px}.focus h4{color:var(--gold)}
+.focus p,.card p{font-size:15px;line-height:1.65;margin:7px 0}
+.focus b{color:var(--mint);padding-right:10px}.focus a{color:var(--gold)}
+.focus button,.panel .card button{margin-top:11px;font-size:14px}
+.matrix{display:grid;gap:6px;align-items:stretch;width:max-content;min-width:100%;font-size:14px}
+.matrix strong{align-self:center;padding:6px}.matrix button{background:#e3f2ee;color:#10594f;white-space:normal;line-height:1.4;border:none}
+.matrix button:hover{background:#fff0d6;color:#754314}.matrix .missing{background:#edf1f5;color:#536579;padding:6px;text-align:center}
+.panel .scroll{margin:0}.panel .note{margin:12px 0 0;display:block}
+.panel .note a{margin-right:8px}.panel .pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.panel .inputs label{flex:1 1 122px}.matrix button,.matrix strong{min-width:0}.panel button.inspect{display:block}
+.gauge{height:16px;border-radius:6px;background:#48617b;overflow:hidden;margin:10px 0}
+.gauge i{display:block;height:100%;background:var(--gold)}
+.diff{background:#fff0d6;border-radius:6px;padding:4px 7px}
+button:focus-visible,a:focus-visible,img:focus-visible{outline:3px solid #f0aa31;outline-offset:3px}
+#detail{background:#eaf0f7}th{background:#e8eefb}dt:target,#detail:target{background:#fff0d6}
+.jump{position:fixed;right:12px;bottom:12px;background:var(--navy);color:white;font-size:13px;text-decoration:none;border-radius:20px;padding:7px 15px;z-index:3}
+@media(max-width:850px){.bracket{grid-template-columns:minmax(0,1fr)}.bracket.pair{grid-template-columns:1fr 1fr}.factline>div{flex-basis:126px}#summary{font-size:17px}.top{font-size:15px}.lead{padding:25px}.hero{width:100%}}
+@media(max-width:660px){header{grid-template-columns:1fr}main{width:92vw}.lead{padding:22px 19px 0}.hero{max-height:188px}.top{gap:5px}.top a{font-size:14px}.top .tools{gap:12px}h1{margin:9px 0 15px}.cta{margin-top:15px;gap:14px}.cta a{font-size:14px}.factline>div{padding-left:10px}.factline strong{font-size:16px}nav a{font-size:14px;padding:7px 10px;min-height:40px}nav select{margin-left:0;max-width:100%}.panel .pair{grid-template-columns:minmax(0,1fr)}.poster img{max-height:500px}.rail button{padding:6px 9px}.panel .rail select{font-size:14px}.panel{padding:15px}.pin{width:27px;height:27px}.jump{position:static;display:inline-block;margin:0 4vw 24px}.focus{padding:13px}.panel .matrix button{font-size:13px;padding:6px 4px}.matrix strong{font-size:13px;padding:3px}.matrix{gap:4px}.panel .note{font-size:13px}}
+@media print{.jump,.top,.cta,nav,.tools,dialog,.pin,.rail{display:none}header,.focus,.card{background:white}header *, .focus *{color:#142847!important}.scroll{max-height:none}figure,.panel,.finding{break-inside:avoid}.hero{max-height:190px}}

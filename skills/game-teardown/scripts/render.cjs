@@ -10,7 +10,7 @@ const chrome = process.env.GAME_STUDY_CHROME || ['/Applications/Google Chrome.ap
 
 function drawChart(spec) {
   const ns = 'http://www.w3.org/2000/svg';
-  const ink = '#26223d', muted = '#6c677e', purple = '#684eb0', green = '#167964';
+  const ink = '#142847', muted = '#49617d', purple = '#2649b5', green = '#167964';
   const doc = document.createElementNS(ns,'svg');
   document.body.replaceChildren(doc);
   function node(name, attrs) {
@@ -47,7 +47,7 @@ function drawChart(spec) {
   const number=v=>typeof v==='number'?v.toLocaleString('zh-CN',{maximumFractionDigits:6}):v;
   function panel(p,x,color,tint) {
     const w=824, rows=p.values, count=rows.length;
-    box(x-30,339,884,535,'white',22,'#e0daea');
+    box(x-30,339,884,535,'white',22,'#d5dfed');
     label(x,394,p.title,27,w,ink,700);
     line(x,417,x+w,417);
     const step=360/count;
@@ -92,20 +92,20 @@ function drawChart(spec) {
       }
     }
   }
-  box(0,0,1920,1080,'#f8f6f2');
+  box(0,0,1920,1080,'#f8f7f3');
   label(64,52,spec.game+'  /  SYSTEM STUDY',19,1270,purple,650);
   label(64,117,spec.title,47,1460,ink,700);
   label(1856,100,spec.id+'  /  '+spec.version,22,288,purple,650,'end');
   label(64,164,spec.note,23,1792,muted);
   spec.metrics.forEach(([key,value,unit],i)=>{
     const x=64+i*604;
-    box(x,198,584,115,'white',18,'#e0daea');
+    box(x,198,584,115,'white',18,'#d5dfed');
     label(x+24,238,key,19,532,muted);
     label(x+24,289,number(value)+unit,38,532,[purple,green,'#af681b'][i],700);
   });
-  panel(spec.panels[0],94,purple,'#f3eff9');
+  panel(spec.panels[0],94,purple,'#eaf0fc');
   panel(spec.panels[1],1002,green,'#edf6f1');
-  box(64,900,1792,63,'#eeebe6',12);
+  box(64,900,1792,63,'#e5ebf6',12);
   label(88,940,spec.scope,20,1744);
   line(64,987,1856,987);
   label(64,1031,'来源　'+spec.refs.join(' / ')+'   ·   '+spec.source,17,1620,muted);
@@ -150,8 +150,56 @@ async function check(page,file,count){
     await page.locator('#zoom').click();
     assert.ok(await page.locator('dialog .full').count());
     await page.locator('#right').click();
-    assert.equal(await page.locator('#viewer img').getAttribute('alt'),await page.locator('figure img').nth(count>1?1:0).getAttribute('alt'));
+    assert.equal(await page.locator('#viewer img').getAttribute('alt'),await page.evaluate(()=>plates[1%plates.length].img.alt));
     await page.keyboard.press('Escape');
+    await page.evaluate(async()=>{
+      const assert=(ok,msg)=>{if(!ok)throw Error(msg)};
+      for(const img of document.querySelectorAll('.poster img')){
+        img.loading='eager';await img.decode();assert(img.naturalWidth>0,'截图解码失败');
+      }
+      for(const box of document.querySelectorAll('.panel')){
+        const kind=box.dataset.type;
+        if(kind==='timeline'){
+          const slider=box.querySelector('input');
+          for(const n of [slider.max,'0']){
+            slider.value=n;slider.dispatchEvent(new Event('input'));
+            assert(box.querySelector('.focus').dataset.index===n,'回放首末步异常');
+          }
+        }
+        if(kind==='matrix'||kind==='image'){
+          const btn=Array.from(box.querySelectorAll(kind==='matrix'?'.matrix button':'.pin')).at(-1);
+          if(btn){
+            btn.click();
+            assert(btn.getAttribute('aria-pressed')==='true'&&box.querySelector('.focus').textContent,'图文切换失败');
+          }
+        }
+        if(kind==='lookup'){
+          const select=box.querySelector('select'), saved=select.value;
+          select.selectedIndex=select.options.length-1;select.dispatchEvent(new Event('change'));
+          assert(box.querySelector('.focus').textContent,'试算条件没有反馈');
+          select.value=saved;select.dispatchEvent(new Event('change'));
+        }
+        if(kind==='compare'){
+          const selectors=box.querySelectorAll('select');
+          selectors[1].value=selectors[0].value;selectors[1].dispatchEvent(new Event('change'));
+          assert(!box.querySelector('.diff'),'相同行不应标差异');
+        }
+        const lookup=box.querySelector('.inspect');
+        if(lookup){
+          lookup.click();
+          const detail=JSON.parse(document.getElementById('detail').textContent);
+          assert(rows.some(r=>JSON.stringify(r)===JSON.stringify(detail)),'原始记录跳转异常');
+        }
+      }
+      assert(document.documentElement.scrollWidth<=innerWidth,'图文交互产生横向溢出');
+    });
+    if(await page.locator('.poster img').count()){
+      await page.locator('.poster img').first().focus();
+      await page.keyboard.press('Enter');
+      assert.ok(await page.locator('dialog').isVisible());
+      assert.equal(await page.locator('#viewer img').getAttribute('alt'),await page.locator('.poster img').first().getAttribute('alt'));
+      await page.keyboard.press('Escape');
+    }
     await page.locator('#table').selectOption({index:0});
     await page.locator('#filter').fill('⟪不应命中⟫');
     assert.equal(await page.locator('tbody tr').count(),0);

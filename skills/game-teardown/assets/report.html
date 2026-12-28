@@ -38,11 +38,37 @@ dialog::backdrop{background:#102620dc}dialog .tools{justify-content:flex-end;mar
 #viewer.full img{max-width:none;max-height:none}#position{margin-right:auto}
 dt{font-weight:700;margin-top:12px}dd{margin:0;color:var(--muted)}
 @media(max-width:600px){body{font-size:16px}main{padding-top:12px}button,select,input,.save{font-size:14px;padding:6px 9px}.tools{gap:6px}section{padding-top:24px}#position{width:100%}}
+__JOURNAL__
 </style>
 </head>
 <body>
-<main>
-<header><small id="version"></small><h1 id="game"></h1><p id="summary"></p><p id="scope"></p></header>
+<main id="top">
+<div class="top"><b>游戏研究手册</b><div class="tools"><a href="#toc">目录</a><a href="#library">数据</a><a href="#evidence">证据</a></div></div>
+<header><div class="lead"><small id="version"></small><h1 id="game"></h1><p id="summary"></p><p id="scope"></p><div class="cta"><a id="start" href="#chapter-0">开始阅读 ↘</a><a href="#toc">浏览目录 ↓</a></div></div>
+<svg class="hero" viewBox="0 0 520 424" role="img" aria-label="放大镜、金币、视频和重试符号组成的研究插画">
+<defs>
+<linearGradient id="cube" x2="0.2" y2="1"><stop stop-color="#859cff"/><stop offset="1" stop-color="#3f63df"/></linearGradient>
+<linearGradient id="coin" x2=".2" y2="1"><stop stop-color="#ffecab"/><stop offset="1" stop-color="#ffbb46"/></linearGradient>
+<linearGradient id="lens" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#3153a9"/><stop offset=".7" stop-color="#4884cf"/><stop offset="1" stop-color="#8ed5ed"/></linearGradient>
+<pattern id="g" width="32" height="32" patternUnits="userSpaceOnUse" patternTransform="rotate(-15)"><path stroke="#c4e1ff" fill="none" opacity=".19" d="M0 32V0H32"/></pattern>
+<g id="dollar"><ellipse cy="10" rx="62" ry="31" fill="#cc6a23"/><path d="M-62 0v11a62 31 0 0 0 124 0V0" fill="#ec9234"/><ellipse rx="62" ry="31" fill="url(#coin)" stroke="#ffe59b" stroke-width="3"/><ellipse rx="47" ry="22" stroke="#f6a139" stroke-width="3" fill="none"/><path fill="#dc832c" d="m0-16 8 10 22 3-17 7 4 11L0 10l-18 5 4-11-16-7 22-3Z"/></g>
+<path id="star" d="M0-16 Q1-1 16 0 Q1 1 0 16 Q-1 1-16 0 Q-1-1 0-16" fill="#ffe399"/>
+</defs>
+<rect width="520" height="424" fill="url(#g)"/>
+<circle cx="253" cy="208" r="188" fill="none" stroke="#87abe5" stroke-dasharray="3 10" opacity=".61"/>
+<g transform="translate(264 210) rotate(-14)"><rect x="-179" y="-103" width="358" height="251" rx="36" fill="#0d1b32"/><rect x="-179" y="-119" width="358" height="251" rx="36" fill="#29489f"/><rect x="-179" y="-132" width="358" height="251" rx="36" fill="url(#cube)" stroke="#9baeff" stroke-width="3"/>
+<path stroke="#d5e3ff" stroke-width="8" stroke-linecap="round" opacity=".95" d="M-140-92h96M-140-69h47M-140-46h75"/>
+<g transform="translate(83,-56)"><rect x="-52" y="-38" width="105" height="78" rx="19" fill="#204297"/><rect x="-52" y="-45" width="105" height="78" rx="19" fill="#7ee4ca" stroke="#b8ffe0" stroke-width="3"/><path d="M-11-26 19-6-11 14Z" fill="#174466"/></g>
+<rect x="-151" y="20" width="300" height="70" rx="17" fill="#253e96" stroke="#92a6ff" stroke-width="2"/>
+<g fill="#fffbeb"><rect x="-143" y="29" width="51" height="51" rx="10"/><rect x="-85" y="29" width="51" height="51" rx="10"/><rect x="-27" y="29" width="51" height="51" rx="10"/><rect x="31" y="29" width="51" height="51" rx="10"/><rect x="89" y="29" width="51" height="51" rx="10"/></g></g>
+<g transform="translate(120 300) rotate(8)"><use href="#dollar" y="12"/><use href="#dollar" y="-6"/><use href="#dollar" y="-24"/></g>
+<g transform="translate(276 219) rotate(-7)"><path d="m65 70 102 102" stroke="#0b1e3d" stroke-width="49" stroke-linecap="round"/><path d="m65 61 102 102" stroke="#ffb23a" stroke-width="46" stroke-linecap="round"/><path d="m99 85 67 67" stroke="#ffe798" stroke-width="12" stroke-linecap="round"/>
+<circle cy="10" r="102" fill="#143052"/><circle r="102" fill="#8adfda" stroke="#edfdef" stroke-width="3"/><circle r="86" fill="url(#lens)" stroke="#1a447d" stroke-width="5"/>
+<path d="M-55 37V8M-19 37v-48M17 37v-66M53 37v-78" stroke-width="21" stroke-linecap="round" stroke="#ffd375" fill="none"/><path d="M-67-29Q-53-62-19-68" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" opacity=".85"/></g>
+<use href="#star" x="78" y="94"/><use href="#star" x="447" y="246"/><use href="#star" x="424" y="60"/><circle cx="39" cy="221" r="5" fill="#85e4cf"/><circle cx="189" cy="52" r="5" fill="#ffcb5f"/>
+</svg></header>
+<div class="factline" id="facts"></div>
+<nav id="guide" aria-label="图文和交互导读"></nav>
 <nav aria-label="报告目录" id="toc"></nav>
 <div id="chapters"></div>
 <section id="library">
@@ -60,7 +86,8 @@ dt{font-weight:700;margin-top:12px}dd{margin:0;color:var(--muted)}
 </section>
 <section id="evidence"><h2>样本与证据</h2><dl id="refs"></dl><details id="file" hidden><summary>查看分包与签名记录</summary><pre></pre></details></section>
 </main>
-<dialog aria-label="系统图大图"><div class="tools"><span id="position"></span><button id="left">上一张</button><button id="right">下一张</button><button id="zoom">原尺寸</button><a class="save" id="save">下载 PNG</a><button id="close">关闭</button></div><div id="viewer"><img alt=""></div></dialog>
+<a href="#toc" class="jump">↑ 目录</a>
+<dialog aria-label="查看原图"><div class="tools"><span id="position"></span><button id="left">上一张</button><button id="right">下一张</button><button id="zoom">原尺寸</button><a class="save" id="save">下载 PNG</a><button id="close">关闭</button></div><div id="viewer"><img alt=""></div></dialog>
 <script id="payload" type="application/json">__PAYLOAD__</script>
 <script>
 'use strict';
@@ -93,7 +120,8 @@ function openImage(index){
   photo.alt=img.alt;
   byId('position').textContent=fig.id+' · '+fig.title;
   byId('save').href=img.src;
-  byId('save').download=fig.id+'-'+fig.title+'.png';
+  byId('save').download=fig.file||fig.id+'-'+fig.title+'.png';
+  byId('save').textContent=fig.file?'下载原图':'下载 PNG';
   viewer.classList.remove('full');
   byId('zoom').textContent='原尺寸';
   if(!dialog.open)dialog.showModal();
@@ -119,13 +147,16 @@ study.chapters.forEach((chapter,index)=>{
   const section=el(byId('chapters'),'section');
   section.id='chapter-'+index;
   link(toc,chapter.title,section.id);
+  el(section,'div',String(index+1).padStart(2,'0')+'　/　'+(chapter.topic||'设计问题'),'kicker');
   el(section,'h2',chapter.title);
   for(const entry of chapter.findings){
     const p=el(section,'p',null,'finding');
+    p.dataset.kind=entry.kind;
     el(p,'b',entry.kind);
     p.append(entry.text);
     cites(p,entry.refs);
   }
+  el(section,'div').id='blocks-'+index;
   for(const fig of chapter.figures||[]){
     const figure=el(section,'figure');
     figure.id='fig-'+fig.id;
@@ -262,6 +293,7 @@ function download(type){
 }
 byId('csv').onclick=()=>download('csv');byId('json').onclick=()=>download('json');
 reset();
+__INTERACTIONS__
 </script>
 </body>
 </html>

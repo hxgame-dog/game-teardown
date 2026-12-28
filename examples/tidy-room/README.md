@@ -2,7 +2,9 @@
 
 [下载离线报告，约 54 MB](https://github.com/hxgame-dog/game-teardown/releases/download/v1.0.0/tidy-room-report.html)　·　[完整图表和数据包，约 52 MB](https://github.com/hxgame-dog/game-teardown/releases/download/v1.0.0/tidy-room-study.zip)　·　[安装 game-teardown](../../README.md)
 
-下载 HTML 后用浏览器打开即可。ZIP 已包含相同报告，两者任选一份。建议先在报告里点「第 4 关」，对比第 82 和 83 步，再到第 4 章看同类局面。
+[下载 v1.1 交互示例](https://github.com/hxgame-dog/game-teardown/releases/download/v1.1.0/interactive-demo.html)。两章试读含研究回放截图标注、步进、影响矩阵、双情景和条件查表。回放截图是分析界面，实际游戏画面请查看完整报告。
+
+完整报告下载 HTML 后用浏览器打开即可。ZIP 已包含相同报告，两者任选一份。建议先在报告里点「第 4 关」，对比第 82 和 83 步，再到第 4 章看同类局面。
 
 ## 一次换单怎样改变局面
 
@@ -64,7 +66,7 @@ mkdir -p build
 python3 -B skills/game-teardown/scripts/build.py "$PWD/examples/tidy-room/study.json" "$PWD/build/tidy-room"
 ```
 
-打开 `build/tidy-room/研究报告.html`。如需再次构建，请换一个新的输出目录。[研究定义](study.json)和 [两张表](data/)演示如何把证据、结论与图表关联起来。完整的 17 章报告包含额外的游戏专用分析和交互，见本页顶部的下载链接。
+打开 `build/tidy-room/研究报告.html`。如需再次构建，请换一个新的输出目录。[研究定义](study.json)和 [四张表](data/)演示如何把证据、结论与图表关联起来。其中 `groups` 和 `kitchen` 对应公开路线复算，`impact` 和 `tiers` 来自原报告的 Android 149 研究表。后两者不由路线脚本推导。完整的 17 章报告包含额外的游戏专用分析和交互，见本页顶部的下载链接。
 
 ## 证据和范围
 

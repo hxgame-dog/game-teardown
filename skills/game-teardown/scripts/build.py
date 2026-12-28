@@ -12,6 +12,7 @@ import struct
 import subprocess
 import tempfile
 import zipfile
+import features
 
 HERE = Path(__file__).resolve().parent
 
@@ -110,12 +111,13 @@ def build(specfile,stage,tmp):
                 '报告与安装包版本不一致')
         spec['identity'] = sample
         (stage/'sample.json').write_text(encode(sample),encoding='utf8')
+    pictures = features.validate(spec,tables,root,stage)
     plots = []
     seen = set()
     for chapter in spec['chapters']:
         require(chapter.get('title') and chapter.get('findings'),'章节需要标题和有出处的分析')
         for entry in chapter['findings']:
-            require(entry['kind'] in ['包内配置','实玩观察','公开资料','派生统计','设计推断','待验证'],entry['kind'])
+            require(entry['kind'] in ['包内配置','实玩观察','静态调用','公开资料','派生统计','设计推断','待验证'],entry['kind'])
             require(entry.get('text') and entry.get('refs') and set(entry['refs'])<=spec['evidence'].keys(),'结论缺少可查来源')
         require(set(chapter.get('tables',[]))<=tables.keys(),'章节表名不存在')
         for f in chapter.get('figures',[]):
@@ -155,7 +157,9 @@ def build(specfile,stage,tmp):
         require(png.startswith(b'\x89PNG\r\n\x1a\n') and struct.unpack('>II',png[16:24])==(3840,2160),'PNG 尺寸异常 '+n)
         images[n] = base64.b64encode(png).decode()
     template = (HERE.parent/'assets/report.html').read_text(encoding='utf8')
-    data = encode(dict(spec,tables=tables,images=images)).replace('<',r'\u003c')
+    for tag,filename in [('__JOURNAL__','journal.css'),('__INTERACTIONS__','interactions.js')]:
+        template = template.replace(tag,(HERE.parent/'assets'/filename).read_text(encoding='utf8'))
+    data = encode(dict(spec,tables=tables,images=images,pictures=pictures)).replace('<',r'\u003c')
     page = stage/'研究报告.html'
     page.write_text(template.replace('__PAYLOAD__',data),encoding='utf8')
     subprocess.run(renderer+['check',str(page),str(len(plots))],check=True,timeout=120+len(plots)*3)
